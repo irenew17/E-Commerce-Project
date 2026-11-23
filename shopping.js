@@ -191,6 +191,12 @@ function inject(figure) {
       <button id="btn">Add to cart</button>
     </div>`,
     );
+    const buttons = document.querySelectorAll("#btn");
+    buttons.forEach((button) =>
+      button.addEventListener("click", function (event) {
+        console.log(event.target.closest("#catalog").getAttribute("data-item"));
+      }),
+    );
   });
 }
 inject();

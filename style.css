@@ -70,6 +70,10 @@ body {
   cursor: pointer;
   color: rgb(14, 90, 80);
   border: 2px solid rgb(40, 143, 129);
+  background-color: white;
+}
+#btn:hover {
+  background-color: rgb(195, 226, 222);
 }
 #details {
   display: flex;
