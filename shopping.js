@@ -191,12 +191,19 @@ function inject(figure) {
       <button id="btn">Add to cart</button>
     </div>`,
     );
-    const buttons = document.querySelectorAll("#btn");
-    buttons.forEach((button) =>
-      button.addEventListener("click", function (event) {
-        console.log(event.target.closest("#catalog").getAttribute("data-item"));
-      }),
-    );
   });
 }
 inject();
+
+function addToCart() {
+  const cart = document.querySelector("#cart");
+  btn.addEventListener("click", function () {
+    figures.forEach((figure) => {
+      cart.insertAdjacentHTML(
+        "beforeend",
+        `<h2 id="cartitem">${figure.name}</h2>`,
+      );
+    });
+  });
+}
+addToCart();

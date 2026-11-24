@@ -98,3 +98,11 @@ body {
   object-fit: contain;
   object-position: center;
 }
+#cart {
+  width: 100vw;
+  height: 100vh;
+  background-color: aquamarine;
+}
+#cartitem {
+  color: #77254e;
+}
