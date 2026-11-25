@@ -181,9 +181,9 @@ function inject(figure) {
     catalog.insertAdjacentHTML(
       "beforeend",
       `<div class="product">
+      <img id="image" src=${figure.img} alt=image of figure>
       <h2 id="product-header">${figure.name}</h2>
       <div id="details">
-      <img id="image" src=${figure.img} alt=image of figure>
       <h3 id="type" class="text">${figure.type}</h3>
       <h3 id="year" class="text">${figure.year}</h3>
       <h3 id="price" class="text">$${figure.price}.00</h3>
@@ -195,8 +195,9 @@ function inject(figure) {
 }
 inject();
 
+const cart = document.querySelector("#cart");
+
 function addToCart() {
-  const cart = document.querySelector("#cart");
   btn.addEventListener("click", function () {
     figures.forEach((figure) => {
       cart.insertAdjacentHTML(
