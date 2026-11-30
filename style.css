@@ -99,9 +99,32 @@ body {
   object-position: center;
 }
 #cart {
-  width: 100vw;
-  height: 100vh;
-  background-color: aquamarine;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  align-content: center;
+  text-align: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.pop {
+  width: 80vw;
+  height: auto;
+  background-color: rgb(164, 232, 216);
+  margin: 5rem;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 2px solid rgb(40, 143, 129);
+}
+
+#cart-header {
+  margin: 1rem 1rem 0rem;
+  font-family: "Nunito", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 3rem;
+  color: #77254e;
 }
 .cart-item {
   margin: 1rem 1rem 0rem;
