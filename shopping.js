@@ -1,4 +1,4 @@
-const figures = [
+let figure = [
   {
     name: "Gao Shan Liu Shui",
     price: 365.0,
@@ -16,7 +16,7 @@ const figures = [
     img: "images/MagicalMirai2024.webp",
   },
   {
-    name: "Snow Miku Grand Voyage",
+    name: "Grand Voyage",
     price: 168.0,
     type: "Figma",
     year: 2022,
@@ -24,7 +24,7 @@ const figures = [
     img: "images/SnowMikuGrandVoyage.webp",
   },
   {
-    name: "Hatsune Miku x Cinnamoroll",
+    name: "Cinnamoroll Miku",
     price: 84.0,
     type: "Prize",
     year: 2023,
@@ -120,7 +120,7 @@ const figures = [
     img: "images/3rdSeasonWinter.webp",
   },
   {
-    name: "Original Summer Clothes",
+    name: "Summer Clothes",
     price: 34.0,
     type: "Prize",
     year: 2019,
@@ -175,12 +175,14 @@ const figures = [
 // year: ,
 // limited: ,
 
-function inject(figure) {
+let cart = {};
+let cartTotal = 0;
+
+function inject(figure, index) {
   const catalog = document.querySelector("#product-list");
-  figures.forEach((figure) => {
-    catalog.insertAdjacentHTML(
-      "beforeend",
-      `<div class="product">
+  catalog.insertAdjacentHTML(
+    "beforeend",
+    `<div class="product" data-item="${index}">
       <img id="image" src=${figure.img} alt=image of figure>
       <h2 id="product-header">${figure.name}</h2>
       <div id="details">
@@ -188,23 +190,59 @@ function inject(figure) {
       <h3 id="year" class="text">${figure.year}</h3>
       <h3 id="price" class="text">$${figure.price}.00</h3>
       </div>
-      <button id="btn">Add to cart</button>
+      <button class="btn" class="add">Add to cart</button>
+      <button class="btn" class="minus" data-index="${index}">Remove from cart</button>
     </div>`,
-    );
-  });
+  );
 }
-inject();
+figure.forEach(inject);
 
-const cart = document.querySelector("#cart");
+const addbuttons = document.quearySelectorAll(".add");
+addbuttons.forEach((button) =>
+  button.addEventListener("click", function (event) {
+    let dataItem = event.target.closest(".product").getAttribute("data-item");
+    addToCart(figure[dataItem], dataItem);
+  }),
+);
 
-function addToCart() {
-  btn.addEventListener("click", function () {
-    figures.forEach((figure) => {
-      cart.insertAdjacentHTML(
-        "beforeend",
-        `<h2 id="cartitem">${figure.name}</h2>`,
-      );
-    });
-  });
+const minusbuttons = document.quearySelectorAll(".minus");
+minusbuttons.forEach((button) =>
+  button.addEventListener("click", function (event) {
+    let dataItem = event.target.closest(".product").getAttribute("data-item");
+    removeFromCart(figure[dataItem], dataItem);
+  }),
+);
+
+function addToCart(figure, id) {
+  const cart = document.getElementById("cart");
+  cart[id] = figure;
+  cartTotal += figure.price;
+  cart.insertAdjacentHTML(
+    "beforeend",
+    `<div id="${id}" class="cart-item">
+    <h2>${figure.name}</h2>
+    <h2>${figure.price}</h2>
+    </div>`,
+  );
+  updateTotal();
+  document.querySelector(".pop").style.display = "block";
 }
-addToCart();
+
+function removeFromCart(figure, id) {
+  cartTotal -= figure.price;
+  let entry = document.getElementById(id);
+  entry.remove();
+  delete cart[id];
+  updateTotal();
+  document.querySelector(".pop").style.display = "block";
+}
+
+function updateTotal() {
+  let total = document.getElementById("total");
+  let totalPrice = document.getElementById("total-price");
+  totalPrice.remove();
+  total.insertAdjacentHTML(
+    "beforeend",
+    `<h1 id="total-price">${cartTotal.toFixed(2)}</h1>`,
+  );
+}

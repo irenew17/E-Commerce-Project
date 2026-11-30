@@ -58,7 +58,7 @@ body {
   color: #77254e;
   margin: 1rem;
 }
-#btn {
+.btn {
   font-family: "Nunito", sans-serif;
   font-optical-sizing: auto;
   font-weight: 600;
@@ -72,7 +72,7 @@ body {
   border: 2px solid rgb(40, 143, 129);
   background-color: white;
 }
-#btn:hover {
+.btn:hover {
   background-color: rgb(195, 226, 222);
 }
 #details {
@@ -103,6 +103,30 @@ body {
   height: 100vh;
   background-color: aquamarine;
 }
-#cartitem {
+.cart-item {
+  margin: 1rem 1rem 0rem;
+  font-family: "Nunito", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 675;
+  font-style: normal;
+  font-size: 2rem;
+  color: #77254e;
+}
+#total-price {
+  margin: 1rem 1rem 0rem;
+  font-family: "Nunito", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 675;
+  font-style: normal;
+  font-size: 2rem;
+  color: #77254e;
+}
+#total {
+  margin: 1rem 1rem 0rem;
+  font-family: "Nunito", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 675;
+  font-style: normal;
+  font-size: 2rem;
   color: #77254e;
 }
