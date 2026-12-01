@@ -176,7 +176,7 @@ function inject(figure, index) {
   const catalog = document.querySelector("#product-list");
   catalog.insertAdjacentHTML(
     "beforeend",
-    `<div class="product" data-item="${index}">
+    `<div class="product" data-item="${index}" data-category="${figure.type}">
       <img class="image" src="${figure.img}" alt="image of figure">
       <h2 class="product-header">${figure.name}</h2>
       <div class="details">
@@ -243,4 +243,20 @@ function updateTotal() {
     "beforeend",
     `<h1 id="total-price">${cartTotal.toFixed(2)}</h1>`,
   );
+}
+
+const categorybuttons = document.querySelectorAll(".catbtn");
+categorybuttons.forEach((button) =>
+  button.addEventListener("click", filterByCat(dataCategory)),
+);
+
+function filterByCat(category) {
+  document.querySelectorAll(".product").forEach((product) => {
+    let productCat = product.getAttribute("data-category");
+    if (category === productCat) {
+      product.style.display = "";
+    } else {
+      product.style.display = "none";
+    }
+  });
 }
