@@ -169,12 +169,6 @@ let figure = [
   },
 ];
 
-// name: ,
-// price: ,
-// type: ,
-// year: ,
-// limited: ,
-
 let cart = {};
 let cartTotal = 0;
 
@@ -183,21 +177,21 @@ function inject(figure, index) {
   catalog.insertAdjacentHTML(
     "beforeend",
     `<div class="product" data-item="${index}">
-      <img id="image" src=${figure.img} alt=image of figure>
-      <h2 id="product-header">${figure.name}</h2>
-      <div id="details">
-      <h3 id="type" class="text">${figure.type}</h3>
-      <h3 id="year" class="text">${figure.year}</h3>
-      <h3 id="price" class="text">$${figure.price}.00</h3>
+      <img class="image" src="${figure.img}" alt="image of figure">
+      <h2 class="product-header">${figure.name}</h2>
+      <div class="details">
+        <h3 class="text">${figure.type}</h3>
+        <h3 class="text">${figure.year}</h3>
+        <h3 class="text">$${figure.price.toFixed(2)}</h3>
       </div>
-      <button class="btn" id="add">Add to cart</button>
-      <button class="btn" id="minus" data-index="${index}">Remove from cart</button>
+      <button class="btn add">Add to cart</button>
+      <button class="btn minus">Remove from cart</button>
     </div>`,
   );
 }
 figure.forEach(inject);
 
-const addbuttons = document.querySelectorAll("#add");
+const addbuttons = document.querySelectorAll(".add");
 addbuttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     let dataItem = event.target.closest(".product").getAttribute("data-item");
@@ -205,7 +199,7 @@ addbuttons.forEach((button) =>
   }),
 );
 
-const minusbuttons = document.querySelectorAll("#minus");
+const minusbuttons = document.querySelectorAll(".minus");
 minusbuttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     let dataItem = event.target.closest(".product").getAttribute("data-item");
@@ -214,13 +208,17 @@ minusbuttons.forEach((button) =>
 );
 
 function addToCart(figure, id) {
+  if (cart[id]) {
+    return;
+  }
   cart[id] = figure;
   cartTotal += figure.price;
-  cart.insertAdjacentHTML(
+  const cartItems = document.getElementById("cart-item");
+  cartItems.insertAdjacentHTML(
     "beforeend",
-    `<div id="${id}" class="cart-item">
-    <h2>${figure.name}</h2>
-    <h2>${figure.price}</h2>
+    `<div id="cart-${id}" class="cart-item">
+      <h2>${figure.name}</h2>
+      <h2>$${figure.price.toFixed(2)}</h2>
     </div>`,
   );
   updateTotal();
@@ -228,12 +226,13 @@ function addToCart(figure, id) {
 }
 
 function removeFromCart(figure, id) {
-  cartTotal -= figure.price;
-  let entry = document.getElementById(id);
-  entry.remove();
-  delete cart[id];
-  updateTotal();
-  document.querySelector(".pop").style.display = "block";
+  let entry = document.getElementById("cart-" + id);
+  if (entry) {
+    entry.remove();
+    delete cart[id];
+    cartTotal -= figure.price;
+    updateTotal();
+  }
 }
 
 function updateTotal() {
