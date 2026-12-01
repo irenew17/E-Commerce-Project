@@ -190,14 +190,14 @@ function inject(figure, index) {
       <h3 id="year" class="text">${figure.year}</h3>
       <h3 id="price" class="text">$${figure.price}.00</h3>
       </div>
-      <button class="btn" class="add">Add to cart</button>
-      <button class="btn" class="minus" data-index="${index}">Remove from cart</button>
+      <button class="btn" id="add">Add to cart</button>
+      <button class="btn" id="minus" data-index="${index}">Remove from cart</button>
     </div>`,
   );
 }
 figure.forEach(inject);
 
-const addbuttons = document.quearySelectorAll(".add");
+const addbuttons = document.querySelectorAll("#add");
 addbuttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     let dataItem = event.target.closest(".product").getAttribute("data-item");
@@ -205,7 +205,7 @@ addbuttons.forEach((button) =>
   }),
 );
 
-const minusbuttons = document.quearySelectorAll(".minus");
+const minusbuttons = document.querySelectorAll("#minus");
 minusbuttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     let dataItem = event.target.closest(".product").getAttribute("data-item");
@@ -214,7 +214,6 @@ minusbuttons.forEach((button) =>
 );
 
 function addToCart(figure, id) {
-  const cart = document.getElementById("cart");
   cart[id] = figure;
   cartTotal += figure.price;
   cart.insertAdjacentHTML(
