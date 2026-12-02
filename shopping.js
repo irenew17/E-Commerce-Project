@@ -252,22 +252,19 @@ function updateTotal() {
 }
 
 const categorybuttons = document.querySelectorAll(".catbtn"); // selects category buttons in html
-categorybuttons.forEach(
-  (
-    button, // targets each button
-  ) =>
-    button.addEventListener("click", function (event) {
-      let dataCatBtn = event.target
-        .closest(".categories")
-        .getAttribute("data-category"); // gets data-category of each button
-      removeFromCart(dataCatBtn);
-    }),
+categorybuttons.forEach((button) =>
+  button.addEventListener("click", function (event) {
+    let dataCatBtn = event.target
+      .closest(".catbtn")
+      .getAttribute("data-category"); // gets data-category of each button
+    filterByCat(dataCatBtn);
+  }),
 );
 
 function filterByCat(dataCatBtn) {
   document.querySelectorAll(".product").forEach((product) => {
     let dataCatProduct = product.getAttribute("data-category");
-    if (dataCatBtn === dataCatProduct) {
+    if (dataCatBtn === "all" || dataCatBtn === dataCatProduct) {
       // checks if each product's category matches with button's category
       product.style.display = "";
     } else {
