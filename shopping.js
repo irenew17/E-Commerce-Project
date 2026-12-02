@@ -203,7 +203,7 @@ addbuttons.forEach(
     }),
 );
 // data-item is index
-// figure[dataItem] is index of figure array
+// figure[dataItem] is index of object in figure array
 
 const minusbuttons = document.querySelectorAll(".minus");
 minusbuttons.forEach((button) =>
@@ -223,8 +223,8 @@ function addToCart(figure, id) {
   cartItems.insertAdjacentHTML(
     "beforeend",
     `<div id="cart-${id}" class="cart-item">
-      <h2>${figure.name}</h2>
-      <h2>$${figure.price.toFixed(2)}</h2>
+      <h2 class="text">${figure.name}</h2>
+      <h2 class="text">$${figure.price.toFixed(2)}</h2>
     </div>`,
   );
   updateTotal();
@@ -247,7 +247,7 @@ function updateTotal() {
   totalPrice.remove();
   total.insertAdjacentHTML(
     "beforeend",
-    `<h1 id="total-price">${cartTotal.toFixed(2)}</h1>`,
+    `<h1 id="total-price">Total $${cartTotal.toFixed(2)}</h1>`,
   );
 }
 

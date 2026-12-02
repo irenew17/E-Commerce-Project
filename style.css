@@ -128,28 +128,43 @@ body {
 }
 .cart-item {
   margin: 1rem 1rem 0rem;
+  display: flex;
   font-family: "Nunito", sans-serif;
   font-optical-sizing: auto;
   font-weight: 675;
   font-style: normal;
   font-size: 2rem;
   color: #77254e;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  align-content: center;
 }
 #total-price {
-  margin: 1rem 1rem 0rem;
   font-family: "Nunito", sans-serif;
   font-optical-sizing: auto;
-  font-weight: 675;
+  font-weight: 800;
   font-style: normal;
   font-size: 2rem;
   color: #77254e;
 }
 #total {
   margin: 1rem 1rem 0rem;
+}
+#categories {
+  margin: 1rem;
+}
+.catbtn {
   font-family: "Nunito", sans-serif;
   font-optical-sizing: auto;
-  font-weight: 675;
+  font-weight: 650;
   font-style: normal;
-  font-size: 2rem;
+  font-size: 1.8rem;
+  margin: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
   color: #77254e;
+  border: 2px solid #e681b3;
+  background-color: white;
 }
