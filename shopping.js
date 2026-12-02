@@ -191,13 +191,19 @@ function inject(figure, index) {
 }
 figure.forEach(inject);
 
-const addbuttons = document.querySelectorAll(".add");
-addbuttons.forEach((button) =>
-  button.addEventListener("click", function (event) {
-    let dataItem = event.target.closest(".product").getAttribute("data-item");
-    addToCart(figure[dataItem], dataItem);
-  }),
+const addbuttons = document.querySelectorAll(".add"); // selects add buttons in html
+addbuttons.forEach(
+  (
+    button, // targets each button
+  ) =>
+    button.addEventListener("click", function (event) {
+      // waits for click
+      let dataItem = event.target.closest(".product").getAttribute("data-item"); // when clicked, looks for data-item in div that the button is placed
+      addToCart(figure[dataItem], dataItem); // calls addToCart function
+    }),
 );
+// data-item is index
+// figure[dataItem] is index of figure array
 
 const minusbuttons = document.querySelectorAll(".minus");
 minusbuttons.forEach((button) =>
@@ -245,15 +251,24 @@ function updateTotal() {
   );
 }
 
-const categorybuttons = document.querySelectorAll(".catbtn");
-categorybuttons.forEach((button) =>
-  button.addEventListener("click", filterByCat(dataCategory)),
+const categorybuttons = document.querySelectorAll(".catbtn"); // selects category buttons in html
+categorybuttons.forEach(
+  (
+    button, // targets each button
+  ) =>
+    button.addEventListener("click", function (event) {
+      let dataCatBtn = event.target
+        .closest(".categories")
+        .getAttribute("data-category"); // gets data-category of each button
+      removeFromCart(dataCatBtn);
+    }),
 );
 
-function filterByCat(category) {
+function filterByCat(dataCatBtn) {
   document.querySelectorAll(".product").forEach((product) => {
-    let productCat = product.getAttribute("data-category");
-    if (category === productCat) {
+    let dataCatProduct = product.getAttribute("data-category");
+    if (dataCatBtn === dataCatProduct) {
+      // checks if each product's category matches with button's category
       product.style.display = "";
     } else {
       product.style.display = "none";
