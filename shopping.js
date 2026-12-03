@@ -172,6 +172,7 @@ let figure = [
 let cart = {};
 let cartTotal = 0;
 
+// INJECT
 function inject(figure, index) {
   const catalog = document.querySelector("#product-list");
   catalog.insertAdjacentHTML(
@@ -192,6 +193,7 @@ function inject(figure, index) {
 figure.forEach(inject);
 
 const addbuttons = document.querySelectorAll(".add"); // selects add buttons in html
+// ADD BUTTONS
 addbuttons.forEach(
   (
     button, // targets each button
@@ -206,6 +208,7 @@ addbuttons.forEach(
 // figure[dataItem] is index of object in figure array
 
 const minusbuttons = document.querySelectorAll(".minus");
+// MINUS BUTTONS
 minusbuttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     let dataItem = event.target.closest(".product").getAttribute("data-item");
@@ -213,8 +216,10 @@ minusbuttons.forEach((button) =>
   }),
 );
 
-function addToCart(figure, id) {
+// ADD TO CART FUNCTION
+function addToCart(figure, id, index) {
   if (cart[id]) {
+    // checks if
     return;
   }
   cart[id] = figure;
@@ -222,15 +227,18 @@ function addToCart(figure, id) {
   const cartItems = document.getElementById("cart-item");
   cartItems.insertAdjacentHTML(
     "beforeend",
-    `<div id="cart-${id}" class="cart-item">
+    `<div id="cart-${id}" class="cart-item data-item="${index}"">
       <h2 class="text">${figure.name}</h2>
       <h2 class="text">$${figure.price.toFixed(2)}</h2>
+      <button id="addcartbtn" class="cartbtn">+</button>
+      <button id="removecartbtn" class="cartbtn">-</button>
     </div>`,
   );
   updateTotal();
   document.querySelector(".pop").style.display = "block";
 }
 
+// REMOVE FROM CART FUNCTION
 function removeFromCart(figure, id) {
   let entry = document.getElementById("cart-" + id);
   if (entry) {
@@ -241,6 +249,18 @@ function removeFromCart(figure, id) {
   }
 }
 
+// SHOPPING CART ADD BUTTON
+
+const removecartbtn = document.querySelectorAll("#removecartbtn");
+// SHOPPING CART REMOVE BUTTON
+removecartbtn.forEach((button) =>
+  button.addEventListener("click", function (event) {
+    let dataItem = event.target.closest(".cart-item").getAttribute("data-item");
+    removeFromCart(figure[dataItem], dataItem);
+  }),
+);
+
+// UPDATE TOTAL FUNCTION
 function updateTotal() {
   let total = document.getElementById("total");
   let totalPrice = document.getElementById("total-price");
@@ -252,15 +272,17 @@ function updateTotal() {
 }
 
 const categorybuttons = document.querySelectorAll(".catbtn"); // selects category buttons in html
+// CATEGORY BUTTONS
 categorybuttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     let dataCatBtn = event.target
-      .closest(".catbtn")
-      .getAttribute("data-category"); // gets data-category of each button
-    filterByCat(dataCatBtn);
+      .closest(".catbtn") // targets each button
+      .getAttribute("data-category"); // gets data-category of each button and inserts it into dataCatBtn
+    filterByCat(dataCatBtn); // calls filter function
   }),
 );
 
+// FILTER BY CATEGORY BUTTON
 function filterByCat(dataCatBtn) {
   document.querySelectorAll(".product").forEach((product) => {
     let dataCatProduct = product.getAttribute("data-category");
