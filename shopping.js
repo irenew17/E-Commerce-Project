@@ -186,7 +186,6 @@ function inject(figure, index) {
         <h3 class="text">$${figure.price.toFixed(2)}</h3>
       </div>
       <button class="btn add">Add to cart</button>
-      <button class="btn minus">Remove from cart</button>
     </div>`,
   );
 }
@@ -194,15 +193,12 @@ figure.forEach(inject);
 
 const addbuttons = document.querySelectorAll(".add"); // selects add buttons in html
 // ADD BUTTONS
-addbuttons.forEach(
-  (
-    button, // targets each button
-  ) =>
-    button.addEventListener("click", function (event) {
-      // waits for click
-      let dataItem = event.target.closest(".product").getAttribute("data-item"); // when clicked, looks for data-item in div that the button is placed
-      addToCart(figure[dataItem], dataItem); // calls addToCart function
-    }),
+addbuttons.forEach((button) =>
+  button.addEventListener("click", function (event) {
+    // waits for click
+    let dataItem = event.target.closest(".product").getAttribute("data-item"); // when clicked, looks for data-item in div that the button is placed
+    addToCart(figure[dataItem], dataItem); // calls addToCart function
+  }),
 );
 // data-item is index
 // figure[dataItem] is index of object in figure array
@@ -216,24 +212,48 @@ minusbuttons.forEach((button) =>
   }),
 );
 
+// const addcartbtns = document.querySelectorAll("#addcartbtn");
+// // SHOPPING CART ADD BUTTON
+// addcartbtns.forEach((button) =>
+//   button.addEventListener("click", function (event) {
+//     // waits for click
+//     let dataItem = event.target.closest(".cart-item").getAttribute("data-item"); // when clicked, looks for data-item in div that the button is placed
+//     addToCart(figure[dataItem], dataItem); // calls addToCart function
+//   }),
+// );
+
+// const minuscartbtns = document.querySelectorAll("#minuscartbtn");
+// // SHOPPING CART MINUS BUTTON
+// minuscartbtns.forEach((button) =>
+//   button.addEventListener("click", function (event) {
+//     // waits for click
+//     let dataItem = event.target.closest(".cart-item").getAttribute("data-item"); // when clicked, looks for data-item in div that the button is placed
+//     removeFromCart(figure[dataItem], dataItem); // calls addToCart function
+//   }),
+// );
+
 // ADD TO CART FUNCTION
 function addToCart(figure, id, index) {
   if (cart[id]) {
+    cart[id] = { ...figure, quantity: 1 };
     return;
+  } else {
+    cart[id] = { ...figure, quantity: figure.quantity++ };
   }
-  cart[id] = figure;
-  cartTotal += figure.price;
+  cartTotal += figure.price * figure.quantity;
   const cartItems = document.getElementById("cart-item");
   cartItems.insertAdjacentHTML(
     "beforeend",
     `<div id="cart-${id}" class="cart-item" data-item="${index}">
       <h2 class="text">${figure.name}</h2>
-      <h2 class="text">$${figure.price.toFixed(2)}</h2>
-      <button id="addcartbtn" class="cartbtn">+</button>
-      <button id="removecartbtn" class="cartbtn">-</button>
+      <h2 class="text">Quantity: ${figure.quantity}</h2>
+      <h2 class="text">For each: $${figure.price.toFixed(2)}</h2>
+      <button class="btn add" class="cartbtn">+</button>
+      <button class="btn minus" class="cartbtn">-</button>
     </div>`,
   );
   updateTotal();
+  updateCart();
   document.querySelector(".pop").style.display = "block";
 }
 
@@ -248,8 +268,6 @@ function removeFromCart(figure, id) {
   }
 }
 
-// SHOPPING CART ADD BUTTON
-
 const removecartbtn = document.querySelectorAll("#removecartbtn");
 // SHOPPING CART REMOVE BUTTON
 removecartbtn.forEach((button) =>
@@ -258,6 +276,9 @@ removecartbtn.forEach((button) =>
     removeFromCart(figure[dataItem], dataItem);
   }),
 );
+
+// UPDATE CART FUNCTION
+function updateCart() {}
 
 // UPDATE TOTAL FUNCTION
 function updateTotal() {
