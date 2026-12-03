@@ -174,8 +174,8 @@ let cartTotal = 0;
 
 // INJECT
 function inject(figure, index) {
-  const catalog = document.querySelector("#product-list");
-  catalog.insertAdjacentHTML(
+  const productlist = document.querySelector("#product-list");
+  productlist.insertAdjacentHTML(
     "beforeend",
     `<div class="product" data-item="${index}" data-category="${figure.type}">
       <img class="image" src="${figure.img}" alt="image of figure">
@@ -219,15 +219,57 @@ minusbuttons.forEach((button) =>
 // ADD TO CART FUNCTION
 function addToCart(figure, id, index) {
   if (cart[id]) {
-    // checks if
+    // if the cart has the figure, this function will return
+    cart[id].quantity++; // creates the object property quantity and attaches it to the specific figure in cart array, increases the quantity of the figure by 1
     return;
+  } else {
+    cart[id] = {
+      ...figure, // takes the existing object properties of selected figure
+      quantity: 1, // adds the quantity property to it and sets the value to 1
+    };
   }
   cart[id] = figure;
   cartTotal += figure.price;
   const cartItems = document.getElementById("cart-item");
   cartItems.insertAdjacentHTML(
     "beforeend",
-    `<div id="cart-${id}" class="cart-item data-item="${index}"">
+    `<div id="cart-${id}" class="cart-item" data-item="${index}">
+      <h2 class="text">${figure.name}</h2>
+      <h2 class="text">Quantity: ${figure.quantity}</h2>
+      <h2 class="text">$${figure.price.toFixed(2)} for each</h2>
+      <button id="addcartbtn" class="cartbtn">+</button>
+      <button id="removecartbtn" class="cartbtn">-</button>
+    </div>`,
+  );
+  updateTotal();
+  updateCart();
+  document.querySelector(".pop").style.display = "block";
+}
+
+// REMOVE FROM CART FUNCTION
+function removeFromCart(figure, id) {
+  let figure = cart[id];
+  if (figure) {
+    figure.quantity--;
+    if (figure.quantity <= 0) {
+      delete cart[id];
+    }
+    updateCart();
+  }
+}
+
+// UPDATE CART DISPLAY
+function updateCart() {
+  const cartItems = document.getElementById("cart-item");
+  cartItems.innerHTML = "";
+  cartTotal = 0;
+  for (let i = 0; i < figure.quantity; i++) {
+    let figure = cart[id];
+    cartTotal = figure.price * figure.quantity;
+  }
+  cartItems.insertAdjacentHTML(
+    "beforeend",
+    `<div id="cart-item-${id}" class="cart-item" data-item="${index}">
       <h2 class="text">${figure.name}</h2>
       <h2 class="text">$${figure.price.toFixed(2)}</h2>
       <button id="addcartbtn" class="cartbtn">+</button>
@@ -238,15 +280,15 @@ function addToCart(figure, id, index) {
   document.querySelector(".pop").style.display = "block";
 }
 
-// REMOVE FROM CART FUNCTION
-function removeFromCart(figure, id) {
-  let entry = document.getElementById("cart-" + id);
-  if (entry) {
-    entry.remove();
-    delete cart[id];
-    cartTotal -= figure.price;
-    updateTotal();
-  }
+// UPDATE TOTAL FUNCTION
+function updateTotal() {
+  let total = document.getElementById("total");
+  let totalPrice = document.getElementById("total-price");
+  totalPrice.remove();
+  total.insertAdjacentHTML(
+    "beforeend",
+    `<h1 id="total-price">Total $${cartTotal.toFixed(2)}</h1>`,
+  );
 }
 
 // SHOPPING CART ADD BUTTON
@@ -259,17 +301,6 @@ removecartbtn.forEach((button) =>
     removeFromCart(figure[dataItem], dataItem);
   }),
 );
-
-// UPDATE TOTAL FUNCTION
-function updateTotal() {
-  let total = document.getElementById("total");
-  let totalPrice = document.getElementById("total-price");
-  totalPrice.remove();
-  total.insertAdjacentHTML(
-    "beforeend",
-    `<h1 id="total-price">Total $${cartTotal.toFixed(2)}</h1>`,
-  );
-}
 
 const categorybuttons = document.querySelectorAll(".catbtn"); // selects category buttons in html
 // CATEGORY BUTTONS
