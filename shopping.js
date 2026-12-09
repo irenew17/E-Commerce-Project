@@ -191,20 +191,15 @@ function inject(figure, index) {
 }
 figure.forEach(inject);
 
-const addbuttons = document.querySelectorAll(".add"); // selects add buttons in html
-// ADD BUTTONS
+const addbuttons = document.querySelectorAll(".add");
 addbuttons.forEach((button) =>
   button.addEventListener("click", function (event) {
-    // waits for click
-    let dataItem = event.target.closest(".product").getAttribute("data-item"); // when clicked, looks for data-item in div that the button is placed
-    addToCart(figure[dataItem], dataItem); // calls addToCart function
+    let dataItem = event.target.closest(".product").getAttribute("data-item");
+    addToCart(figure[dataItem], dataItem);
   }),
 );
-// data-item is index
-// figure[dataItem] is index of object in figure array
 
 const minusbuttons = document.querySelectorAll(".minus");
-// MINUS BUTTONS
 minusbuttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     let dataItem = event.target.closest(".product").getAttribute("data-item");
@@ -212,73 +207,79 @@ minusbuttons.forEach((button) =>
   }),
 );
 
-// const addcartbtns = document.querySelectorAll("#addcartbtn");
-// // SHOPPING CART ADD BUTTON
-// addcartbtns.forEach((button) =>
-//   button.addEventListener("click", function (event) {
-//     // waits for click
-//     let dataItem = event.target.closest(".cart-item").getAttribute("data-item"); // when clicked, looks for data-item in div that the button is placed
-//     addToCart(figure[dataItem], dataItem); // calls addToCart function
-//   }),
-// );
-
-// const minuscartbtns = document.querySelectorAll("#minuscartbtn");
-// // SHOPPING CART MINUS BUTTON
-// minuscartbtns.forEach((button) =>
-//   button.addEventListener("click", function (event) {
-//     // waits for click
-//     let dataItem = event.target.closest(".cart-item").getAttribute("data-item"); // when clicked, looks for data-item in div that the button is placed
-//     removeFromCart(figure[dataItem], dataItem); // calls addToCart function
-//   }),
-// );
-
 // ADD TO CART FUNCTION
-function addToCart(figure, id, index) {
-  if (cart[id]) {
-    cart[id] = { ...figure, quantity: 1 };
-    return;
-  } else {
-    cart[id] = { ...figure, quantity: figure.quantity++ };
-  }
-  cartTotal += figure.price * figure.quantity;
+function addToCart(figure, id) {
   const cartItems = document.getElementById("cart-item");
-  cartItems.insertAdjacentHTML(
-    "beforeend",
-    `<div id="cart-${id}" class="cart-item" data-item="${index}">
-      <h2 class="text">${figure.name}</h2>
-      <h2 class="text">Quantity: ${figure.quantity}</h2>
-      <h2 class="text">For each: $${figure.price.toFixed(2)}</h2>
-      <button class="btn add" class="cartbtn">+</button>
-      <button class="btn minus" class="cartbtn">-</button>
-    </div>`,
-  );
+  if (cart[id]) {
+    cart[id].qty++;
+    cartTotal += figure.price;
+    let entryAmt = document.getElementById(`${id}amt`);
+    let entry = document.getElementById(id);
+    entryAmt.remove();
+    entry.insertAdjacentHTML(
+      "beforeend",
+      `<p id="${id}amt">×${cart[id].qty}</p>`,
+    );
+  } else {
+    cart[id] = { ...figure, qty: 1 };
+    cartTotal += figure.price;
+    cartItems.insertAdjacentHTML(
+      "beforeend",
+      `<div id="${id}" class="cart-item" data-item="${id}">
+        <h2 class="text">${figure.name}</h2>
+        <p id="${id}amt">×1</p>
+        <h3 class="text">For each: $${figure.price.toFixed(2)}</h3>
+        <button class="btn add">+</button>
+        <button class="btn minus">-</button>
+      </div>`,
+    );
+    let entry = document.getElementById(id);
+    let addButton = entry.querySelector(".add");
+    let minusButton = entry.querySelector(".minus");
+    addButton.addEventListener("click", function () {
+      addToCart(figure, id);
+    });
+    minusButton.addEventListener("click", function () {
+      removeFromCart(figure, id);
+    });
+  }
+  updateQuantity(id);
   updateTotal();
-  updateCart();
   document.querySelector(".pop").style.display = "block";
 }
 
 // REMOVE FROM CART FUNCTION
 function removeFromCart(figure, id) {
-  let entry = document.getElementById("cart-" + id);
-  if (entry) {
-    entry.remove();
-    delete cart[id];
+  if (cart[id]) {
+    cart[id].qty--;
     cartTotal -= figure.price;
+    let entry = document.getElementById(id);
+    let entryAmt = document.getElementById(`${id}amt`);
+    entryAmt.remove();
+    if (cart[id].qty > 0) {
+      entry.insertAdjacentHTML(
+        "beforeend",
+        `<p id="${id}amt">×${cart[id].qty}</p>`,
+      );
+    } else {
+      entry.remove();
+      delete cart[id];
+    }
+    updateQuantity(id);
     updateTotal();
   }
 }
 
-const removecartbtn = document.querySelectorAll("#removecartbtn");
-// SHOPPING CART REMOVE BUTTON
-removecartbtn.forEach((button) =>
-  button.addEventListener("click", function (event) {
-    let dataItem = event.target.closest(".cart-item").getAttribute("data-item");
-    removeFromCart(figure[dataItem], dataItem);
-  }),
-);
-
-// UPDATE CART FUNCTION
-function updateCart() {}
+// UPDATE QUANTITY FUNCTION
+function updateQuantity(id) {
+  let quantity = document.getElementById("quantity" + id);
+  let number = cart[id] ? cart[id].qty : 0;
+  quantity.insertAdjacentHTML(
+    "afterend",
+    `<p id="quantity${id}">${number}</p>`,
+  );
+  quantity.remove();
+}
 
 // UPDATE TOTAL FUNCTION
 function updateTotal() {
